@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KG Ask</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true">⬡</span><div><h1>KG Ask</h1><p>知识图谱问答工作台</p></div></div>
+      <button id="settingsToggle" class="secondary" aria-expanded="true">连接设置</button>
+    </header>
+    <section id="settings" class="card">
+      <h2>连接设置</h2>
+      <form id="settingsForm">
+        <div class="grid">
+          <label class="wide">SPARQL Endpoint URL<input id="endpoint" type="url" placeholder="https://example.org/sparql" required></label>
+          <label>用户名（可选）<input id="username" autocomplete="off"></label>
+          <label>密码（可选）<input id="password" type="password" autocomplete="off"></label>
+          <label class="wide">模型 Chat Completions URL<input id="modelUrl" type="url" value="https://api.openai.com/v1/chat/completions" required></label>
+          <label>模型名称<input id="model" value="gpt-4.1-mini" required></label>
+          <label>模型 API Key<input id="apiKey" type="password" autocomplete="off" placeholder="可留空（本地服务）"></label>
+        </div>
+        <p class="hint">密码和 API Key 仅保存在当前浏览器会话。连接时会请求对应站点的访问权限；图谱摘要和查询结果将发送给所配置的模型。</p>
+        <button type="submit">保存连接</button><span id="settingsStatus" role="status" class="status"></span>
+      </form>
+    </section>
+    <section class="card">
+      <h2>提问</h2>
+      <form id="questionForm">
+        <label for="question" class="sr">问题</label>
+        <textarea id="question" rows="3" placeholder="例如：哪些作者写过关于人工智能的书？" required></textarea>
+        <div class="actions"><button id="ask" type="submit">回答问题</button><span id="progress" role="status" class="status"></span></div>
+      </form>
+    </section>
+    <section id="results" class="card" hidden>
+      <h2>回答</h2><p id="answer" class="answer"></p>
+      <div id="tableWrap" class="tableWrap" hidden></div>
+      <h2>SPARQL Query</h2>
+      <textarea id="query" class="code" rows="10" spellcheck="false" aria-label="SPARQL 查询"></textarea>
+      <div class="actions"><button id="runQuery" class="secondary">执行编辑后的查询</button><button id="copyQuery" class="secondary">复制查询</button></div>
+      <h2>问题相关子图</h2>
+      <p class="hint" id="graphInfo"></p>
+      <div id="graph" class="graph" aria-label="相关 RDF 子图"></div>
+      <p id="nodeInfo" class="nodeInfo">点击节点查看完整信息。</p>
+      <details><summary>查看子图三元组</summary><div id="triples" class="tableWrap"></div></details>
+      <details id="neighborDetails" hidden>
+        <summary>查看或编辑子图查询</summary>
+        <textarea id="neighborQuery" class="code" rows="8" spellcheck="false" aria-label="子图查询"></textarea>
+        <div class="actions"><button id="runGraph" class="secondary">执行子图查询</button></div>
+      </details>
+    </section>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
