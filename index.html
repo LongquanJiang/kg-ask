@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KG Ask</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paths.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -44,6 +45,16 @@
       <div class="actions"><button id="runQuery" class="secondary">执行编辑后的查询</button><button id="copyQuery" class="secondary">复制查询</button></div>
       <h2>问题相关子图</h2>
       <p class="hint" id="graphInfo"></p>
+      <p class="hint" id="pathStatus" role="status"></p>
+      <div id="pathPlayer" class="path-player" hidden>
+        <div class="path-legend"><span class="topic-key">● Topic</span><span class="answer-key">● Answer</span><span class="route-key">━ 推理路径</span></div>
+        <div class="path-controls">
+          <label for="pathSelect">路径</label><select id="pathSelect"></select>
+          <button id="pathPlay" class="secondary" type="button">播放</button>
+          <button id="pathNext" class="secondary" type="button">下一步</button>
+        </div>
+        <div class="path-progress"><input id="pathProgress" type="range" min="0" max="1" value="0" aria-label="路径动画进度"><span id="pathStep"></span></div>
+      </div>
       <div id="graph" class="graph" aria-label="相关 RDF 子图"></div>
       <p id="nodeInfo" class="nodeInfo">点击节点查看完整信息。</p>
       <details><summary>查看子图三元组</summary><div id="triples" class="tableWrap"></div></details>
@@ -51,6 +62,11 @@
         <summary>查看或编辑子图查询</summary>
         <textarea id="neighborQuery" class="code" rows="8" spellcheck="false" aria-label="子图查询"></textarea>
         <div class="actions"><button id="runGraph" class="secondary">执行子图查询</button></div>
+      </details>
+      <details id="pathDetails" hidden>
+        <summary>查看或编辑路径证据查询</summary>
+        <textarea id="pathQuery" class="code" rows="8" spellcheck="false" aria-label="路径证据查询"></textarea>
+        <div class="actions"><button id="runPath" class="secondary" type="button">重新提取路径</button></div>
       </details>
     </section>
     <p id="error" class="error" role="alert" hidden></p>

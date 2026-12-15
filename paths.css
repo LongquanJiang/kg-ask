@@ -1,0 +1,64 @@
+.path-player {
+  border: 1px solid #c9dce2;
+  background: #f3f8fa;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.path-legend, .path-controls, .path-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.path-legend { font-size: 13px; font-weight: 650; }
+.topic-key { color: #087f91; }
+.answer-key { color: #7948ad; }
+.route-key { color: #9a5709; }
+.path-controls { margin-top: 10px; }
+.path-controls select {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  border: 1px solid #bacbd5;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  padding: 8px;
+  font: inherit;
+}
+.path-progress { margin-top: 8px; flex-wrap: nowrap; }
+.path-progress input { flex: 1; width: auto; padding: 0; accent-color: #087f91; }
+#pathStep { font-size: 13px; color: #405768; min-width: 72px; }
+.graph-node, .graph-edge { transition: opacity .35s ease, stroke .25s ease; }
+.edge-label { display: none; fill: #087f91; stroke: #f5f8fa; stroke-width: 4; paint-order: stroke; }
+.path-active .edge-label.path-visible { display: block; }
+.path-final .edge-label.path-visible { fill: #9a5709; font-weight: 700; }
+.path-active .graph-node, .path-active .graph-edge { opacity: .16; }
+.path-active .path-visible { opacity: 1; }
+.path-active .graph-edge.path-visible {
+  stroke: #087f91;
+  stroke-width: 3;
+  marker-end: url(#arrowPath);
+}
+.path-active .graph-node.path-visible circle { fill: #087f91; stroke: #d3f7fa; stroke-width: 3; }
+.path-active .graph-node.path-topic circle { fill: #087f91; }
+.path-active .graph-node.path-answer circle { fill: #7948ad; stroke: #e7d8ff; }
+.path-badge { fill: #087f91; stroke: #f5f8fa; stroke-width: 3; paint-order: stroke; }
+.path-answer .path-badge { fill: #7948ad; }
+.graph-edge.path-current {
+  stroke-dasharray: 1 1;
+  animation: trace-edge .65s ease-out both;
+}
+.graph-edge.path-current.path-reverse { animation-name: trace-edge-reverse; }
+.graph-node.path-current circle { animation: node-pulse .65s ease-out; }
+.path-final .graph-edge.path-visible { stroke: #b36a12; stroke-width: 4; marker-end: url(#arrowFinal); }
+.path-final .graph-node.path-visible circle { stroke: #e9af51; stroke-width: 4; }
+.path-final .graph-node.path-visible:not(.path-topic):not(.path-answer) circle { fill: #b36a12; }
+@keyframes trace-edge { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes trace-edge-reverse { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+@keyframes node-pulse { 50% { stroke-width: 8; } }
+@media (prefers-reduced-motion: reduce) {
+  .graph-node, .graph-edge { transition: none; }
+  .graph-edge.path-current, .graph-node.path-current circle { animation: none; stroke-dasharray: none; }
+}
